@@ -17,6 +17,7 @@ CREATE TABLE Usuario (
 
 CREATE TABLE Sessao (
     idSessao INT AUTO_INCREMENT PRIMARY KEY,
+    jti VARCHAR(36) NOT NULL UNIQUE,
     ativa TINYINT NOT NULL,
     Usuario_idUsuario INT NOT NULL,
 
@@ -167,11 +168,11 @@ VALUES
  1, '2026-02-10 14:00:00', '1995-11-25', 0);
 
 
-INSERT INTO Sessao (idSessao, ativa, Usuario_idUsuario)
+INSERT INTO Sessao (idSessao, ativa, Usuario_idUsuario, jti)
 VALUES
-(1, 1, 1),
-(2, 1, 2),
-(3, 0, 3);
+(1, 1, 1, UUID()),
+(2, 1, 2, UUID()),
+(3, 0, 3, UUID());
 
 
 INSERT INTO Funcionario
@@ -1245,3 +1246,64 @@ WHERE mesAno = '2026-12'
       OR profissional LIKE '%Juliana%'
   )
 ORDER BY data, horario;
+
+-- Catálogo oficial e vínculos para novos agendamentos.
+UPDATE Servico SET destaque = 0 WHERE idServico IN (1, 2, 3)
+    AND tipoServico IN ('Corte de Cabelo', 'Manicure', 'Massagem Relaxante');
+
+INSERT INTO Funcionario (idFuncionario, Usuario_idUsuario, cargo, especialidade)
+VALUES (3, 4, 'Cabeleireiro', 'Cortes e tratamentos');
+
+INSERT INTO Servico (idServico, tipoServico, valor, descricao, destaque)
+VALUES
+(4, 'Corte Masculino', 50.00, NULL, 1),
+(5, 'Corte Feminino', 60.00, 'Cuidado e acabamento para o seu visual.', 1),
+(6, 'Corte Infantil', 45.00, 'Cuidado e acabamento para o seu visual.', 0),
+(7, 'Corte c/ Máquina', 45.00, NULL, 0),
+(8, 'Corte dos Lados', 40.00, NULL, 0),
+(9, 'Barba', 35.00, 'Cuidado e acabamento para o seu visual.', 1),
+(10, 'Sobrancelha', 25.00, NULL, 0),
+(11, 'Pezinho', 25.00, NULL, 0),
+(12, 'Alisante — Só em cima', 30.00, NULL, 0),
+(13, 'Alisante — Cabelo todo', 50.00, NULL, 0),
+(14, 'Luzes — Só em cima', 70.00, NULL, 0),
+(15, 'Luzes — Cabelo todo', 100.00, NULL, 0);
+
+INSERT INTO Servico_func (Funcionario_idFuncionario, Servico_idServico, tempo_duracao)
+VALUES
+(1, 4, '00:45:00'),
+(1, 5, '01:00:00'),
+(1, 6, '00:45:00'),
+(1, 7, '00:30:00'),
+(1, 8, '00:30:00'),
+(1, 9, '00:30:00'),
+(1, 10, '00:15:00'),
+(1, 11, '00:15:00'),
+(1, 12, '01:30:00'),
+(1, 13, '02:30:00'),
+(1, 14, '02:00:00'),
+(1, 15, '03:00:00'),
+(2, 4, '00:45:00'),
+(2, 5, '01:00:00'),
+(2, 6, '00:45:00'),
+(2, 7, '00:30:00'),
+(2, 8, '00:30:00'),
+(2, 9, '00:30:00'),
+(2, 10, '00:15:00'),
+(2, 11, '00:15:00'),
+(2, 12, '01:30:00'),
+(2, 13, '02:30:00'),
+(2, 14, '02:00:00'),
+(2, 15, '03:00:00'),
+(3, 4, '00:45:00'),
+(3, 5, '01:00:00'),
+(3, 6, '00:45:00'),
+(3, 7, '00:30:00'),
+(3, 8, '00:30:00'),
+(3, 9, '00:30:00'),
+(3, 10, '00:15:00'),
+(3, 11, '00:15:00'),
+(3, 12, '01:30:00'),
+(3, 13, '02:30:00'),
+(3, 14, '02:00:00'),
+(3, 15, '03:00:00');
